@@ -6,10 +6,11 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname)));
 
 const uploadDir = path.join(__dirname, "uploads");
 const databaseDir = path.join(__dirname, "database");
@@ -153,7 +154,7 @@ app.put(
 app.use("/uploads", express.static(uploadDir));
 
 // Serve website
-app.use(express.static(__dirname));
+
 
 // Start server
 app.listen(PORT, () => {
